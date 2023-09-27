@@ -1,6 +1,6 @@
 # Part 1 - EF Core
 
-> The game and game moves will be added to the database. With every move, an update is done. Games played can be retrieved.
+> Instead of using the  The game and game moves will be added to the database. With every move, an update is done. Games played can be retrieved.
 
 Create a .NET library with the model types that are used to store in the database, and 
 
