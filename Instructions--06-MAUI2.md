@@ -1,6 +1,6 @@
 # Part 6 - .NET MAUI Part 2: View-Models
 
-> Implement the View-models for the game
+> Implement the View-Models for the game
 
 ## Implement a View-Model for the GamePage
 
