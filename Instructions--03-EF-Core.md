@@ -38,4 +38,16 @@ Startup the Azure Cosmos DB emulator, and create a database named `codebreaker`,
 
 ![Create Container](Images/Cosmos-CreateContainer.png)
 
-Configure the connection string
+Get the primary connection string from the Cosmos DB emulator, and configure it with ConnectionStrings
+
+```json
+{
+  "ConnectionStrings": {
+    "GamesCosmosConnection": "<use the primary connection string from the Cosmos DB emulator>"
+  }
+}
+```
+
+## Run the service
+
+Run the service and test the API with HTTP files or the Swagger UI. Check for game items to be stored in the database.
