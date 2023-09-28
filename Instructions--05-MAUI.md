@@ -1,4 +1,4 @@
-# Part 3 - .NET MAUI Part 1
+# Part 5 - .NET MAUI Part 1
 
 > Create a .NET MAUI application that can run on Windows, Android, iOS, and macOS. A library is created to send requests to the API service. This library can be used from all .NET applictions. A view-models library is created to offer the view-models used by the application. This library can be used by all XAML-based applications. 
 

@@ -44,16 +44,16 @@ Configure configuration and logging.
 
 Create a .NET MAUI Client application to access the API Service
 
-[.NET MAUI Part 1](https://github.com/CodebreakerApp/codebreakermini/wiki/Instructions--03-MAUI)
+[.NET MAUI Part 1](https://github.com/CodebreakerApp/codebreakermini/wiki/Instructions--05-MAUI)
 
 ## XAML View-Models
 
 Create View-models for the .NET MAUI application
 
-[.NET MAUI Part 2](https://github.com/CodebreakerApp/codebreakermini/wiki/Instructions--04-MAUI2)
+[.NET MAUI Part 2](https://github.com/CodebreakerApp/codebreakermini/wiki/Instructions--06-MAUI2)
 
 ## XAML Code
 
 Create the XAML-code to bind to the view-models
 
-[.NET MAUI Part 3](https://github.com/CodebreakerApp/codebreakermini/wiki/Instructions--05-MAUI3)
+[.NET MAUI Part 3](https://github.com/CodebreakerApp/codebreakermini/wiki/Instructions--07-MAUI3)

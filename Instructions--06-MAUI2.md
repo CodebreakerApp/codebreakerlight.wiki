@@ -1,4 +1,4 @@
-# Part 4 - .NET MAUI Part 2: View-Models
+# Part 6 - .NET MAUI Part 2: View-Models
 
 > Implement the View-models for the game
 
