@@ -4,6 +4,11 @@
 
 ## Implement a View-Model for the GamePage
 
+> If you are not interested in developing the view-model library on your own,
+> because you want to focus on something else or you simply have not enough time,
+> you can use our NuGet package `CNInnovation.Codebreaker.ViewModels`.
+> **Bear in mind, that you still need to register the view-models in the DI container.**
+
 1. Open the View-Model library *CodeBreaker.ViewModels*
 2. Add a reference to the NuGet package *CommunityToolkit.Mvvm* and *Microsoft.Extensions.Options*
 3. Add the IDialogService - this is a contract to open a dialog

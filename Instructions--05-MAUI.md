@@ -12,6 +12,12 @@
 
 ## A Client library calling the REST API
 
+> If you are not interested in developing the client library on your own,
+> because you want to focus on MAUI or you simply have not enough time, you can use our NuGet package `CNinnovation.Codebreaker.GamesClient`.
+> > **Bear in mind, that you still need to register the gamesclient in the DI container.**
+
+> If you want to use our hosted backend you can define `https://codebreaker-gamesapi-3.purplebush-9a246700.westeurope.azurecontainerapps.io` as `ApiBase` in your configuration.
+
 1. Open the library *CodeBreaker.ClientServices*
 2. Reference the shared library created before, and add the NuGet package for logging, *Microsoft.Extensions.Logging.Abstractions*.
 3. Create the interfaces `IGameClient`
@@ -81,11 +87,11 @@ public class GameClient : IGameClient
 Configure the HttpClient with the DI container and configuration
 
 ```csharp
-        builder.Configuration.AddJsonStream(FileSystem.OpenAppPackageFileAsync("appsettings.json").Result);
-        builder.Configuration.AddJsonStream(FileSystem.OpenAppPackageFileAsync($"appsettings.{Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")}.json").Result);
-		//...
-		builder.Services.AddHttpClient<IGameClient, GameClient>(client =>
-        {
-			client.BaseAddress = new(builder.Configuration.GetRequired("ApiBase"));
-		});
+builder.Configuration.AddJsonStream(FileSystem.OpenAppPackageFileAsync("appsettings.json").Result);
+builder.Configuration.AddJsonStream(FileSystem.OpenAppPackageFileAsync($"appsettings.{Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")}.json").Result);
+//...
+builder.Services.AddHttpClient<IGameClient, GameClient>(client =>
+{
+    client.BaseAddress = new(builder.Configuration.GetRequired("ApiBase"));
+});
 ```
