@@ -1,4 +1,4 @@
-# Welcome to Codebreaker Mini!
+# Welcome to Codebreaker Light!
 
 The one-day version of Codebreaker
 
