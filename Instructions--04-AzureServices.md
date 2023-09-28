@@ -219,6 +219,8 @@ Create the container app for the bot similar. First, copy the link to the games 
 
 ![Container App](images/ContainerApps-CreateBot.png)
 
+Configure the scaling for the bot service in a range of 0 to 2.
+
 ## Run the application
 
 You have different ways to run the service:
