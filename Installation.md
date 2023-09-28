@@ -4,6 +4,7 @@
 * GitHub Account
 * Docker Desktop
 * Microsoft Azure Subscription
+* Azure Cosmos DB Emulator
 
 Visual Studio 2022 Preview with these workloads:
 
@@ -13,6 +14,8 @@ Visual Studio 2022 Preview with these workloads:
 [.NET 8 RC1](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 
 [Download Visual Studio](https://visualstudio.microsoft.com/downloads/)
+
+[Azure Cosmos DB Emulator](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-develop-emulator?tabs=windows%2Ccsharp&pivots=api-nosql#install-the-emulator)
 
 A GitHub Account: [Signup for GitHub](https://github.com/signup)
 
