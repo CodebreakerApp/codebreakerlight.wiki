@@ -215,9 +215,12 @@ Create the container app for the bot similar. First, copy the link to the games 
 * With the container configuration, 
     * Select your Azure Container Registry
     * Select the codebreaker/bot image
-    * Set APIBase environment variable to the link of your games container app, e.g. http://codebreakergames.azurecontainer.io:8080 
+    * Set APIBase environment variable to the link of your games container app, e.g. http://codebreakergames.azurecontainer.io:8080
+* Configure Ingress to allow traffic from everywhere, and to route to target port 8080.
 
 ![Container App](images/ContainerApps-CreateBot.png)
+
+Configure the scaling for the bot service in a range of 0 to 2.
 
 ## Run the application
 
@@ -227,3 +230,5 @@ You have different ways to run the service:
 * Use the Swagger UI of the games app, and play games.
 * Use the HTTP file from Visual Studio to directly access the API and play games.
 * Use the .NET MAUI app you develop next to play games.
+
+Check the database to see the games played.
