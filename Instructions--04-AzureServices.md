@@ -18,7 +18,15 @@ Create a new **Azure Cosmos DB** resource.
 
 All other settings can stay with the default values.
 
-Create the resource. This takes about 2 minutes, but you can continue with the next steps.
+Create the resource. This takes about 2 minutes, but you can continue with the next steps before continuing here.
+
+### Create the database and container
+
+Open the *Data Explorer* with Azure Cosmos DB.
+
+* Create a new database named *codebreaker*.
+* Select provisioned throughtput with a value of 400 (this is the minimum that can be used).
+* Create a new container named *GamesV3* with the partition key */PartitionKey*.
 
 ## Azure Container Registry
 
@@ -86,4 +94,58 @@ Verify the ACR registry. The images are now available in the ACR.
 
 ## Azure Container Apps
 
+### Games Container
 
+Create a new Azure Container Apps resource.
+
+* Select the subscription.
+* Select the existing resource group.
+* Specify a container app name for the games, e.g. *codebreakergames*.
+* Select the region for the environment.
+
+On creating the Azure Container Apps environment, select *Consumption only*, and with the monitoring configuration, *Azure Log Analytics*. Networking, don't select any VNET.
+
+![Container App Environment](images/ContainerApps-CreateEnvironment.png)
+
+Configuring the container
+
+* Select the ACR
+* Select the registry
+* Select the image
+* Select the image tag *latest* or *basta*
+* Select 0.25 CPU and 0.5 Gi memory
+* Set the envrionment variable *DataStorage* to the value *Cosmos*.
+
+![Container App](images/ContainerApps-CreateGamesApp.png)
+
+As the connection to Cosmos contains a secret, we cannot configure this at this point.
+
+Enable the Ingress controller to accept traffic from everywhere, and to route to the port 8080.
+
+### Secrets
+
+Azure Container Apps support storing secrets.
+
+Get the connection string from the Azure Cosmos database, select *Keys* and copy the *Primary Connection String*.
+
+After the Container App is created, open *Secrets* within *Settings*.
+
+* Open Secrets
+* Create a new secret
+* Select *Container Apps Secret*
+* Specify the key named *cosmos-connection*
+* Paste the connection string as value
+
+Create an environment variable to reference the secret.
+
+Use the Azure CLI to update the container app by adding an envrionemnt variable referencing the secret.
+
+```bash
+az containerapp update -n codebreakergames -g codebreakerlight --set-env-vars ConnectionStrings__GamesCosmosConnection=secretref:cosmos-connection
+```
+
+### Bot Container
+
+Create the container app for the bot similar. First, copy the link to the games container app to set the link with the bot with the environment variable *APIBase*.
+
+```bash
