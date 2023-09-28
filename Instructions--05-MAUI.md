@@ -8,13 +8,13 @@
 2. Add a reference to the NuGet packages *Microsoft.Extensions.Http*, *Microsoft.Extensions.Configuration.Json*
 3. Create two libraries for viewmodels and client-services libraries, and reference these as well: *CodeBreaker.ViewModels* and *CodeBreaker.ClientServices*
 4. With the client-services library, reference the shared library created before.
-5. Support both .NET 6 and .NET 7 with these libraries.
+5. Support both .NET 7 and .NET 8 with these libraries.
 
 ## A Client library calling the REST API
 
 1. Open the library *CodeBreaker.ClientServices*
 2. Reference the shared library created before, and add the NuGet package for logging, *Microsoft.Extensions.Logging.Abstractions*.
-3. Create the interfaces `IGameClient` and `IGameReportClient`
+3. Create the interfaces `IGameClient`
 4. Create the GameClient implementation - inject the `HttpClient` and use it to call the REST API using extension methods such as `GetFromJsonAsync` and `PostAsJsonAsync`
 
 Build the project, create a NuGet package.
@@ -40,21 +40,12 @@ public interface IGameClient
 }
 ```
 
-```csharp
-public interface IGameReportClient
-{
-    Task<GetGameResponse?> GetGameAsync(Guid id);
-
-    Task<GetGamesResponse?> GetGamesAsync(DateTime? date);
-}
-```
-
 ### Implementation
 
 Implement the `GameClient` class, which implements both interfaces.
 
 ```csharp
-public class GameClient : IGameClient, IGameReportClient
+public class GameClient : IGameClient
 {
     private readonly HttpClient _httpClient;
 
@@ -81,27 +72,6 @@ public class GameClient : IGameClient, IGameReportClient
         HttpResponseMessage responseMessage = await _httpClient.PostAsJsonAsync($"/games/{gameId}/moves", request);
         responseMessage.EnsureSuccessStatusCode();
         return await responseMessage.Content.ReadFromJsonAsync<CreateMoveResponse>();
-    }
-
-    public async Task<GetGamesResponse?> GetGamesAsync(DateTime? date)
-    {
-        string requestUri = "/games";
-
-        date ??= DateTime.Now.Date;
-
-        requestUri = $"{requestUri}?date={date.Value:yyyy-MM-dd}";
-        _logger.LogInformation("Calling Codebreaker with {uri}", requestUri);
-
-        return await _httpClient.GetFromJsonAsync<GetGamesResponse>(requestUri);
-    }
-
-    public async Task<GetGameResponse?> GetGameAsync(Guid id)
-    {
-        string requestUri = $"/games/{id}";
-        _logger.LogInformation("Calling Codebreaker with {uri}", requestUri);
-        HttpResponseMessage responseMessage = await _httpClient.GetAsync(requestUri);
-        responseMessage.EnsureSuccessStatusCode();
-        return await responseMessage.Content.ReadFromJsonAsync<GetGameResponse>();
     }
 }
 ```
