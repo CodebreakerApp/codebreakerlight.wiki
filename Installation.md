@@ -1,14 +1,16 @@
 # What you need
 
-* Visual Studio 2022
+* Visual Studio 2022 Preview
 * GitHub Account
 * Docker Desktop
 * Microsoft Azure Subscription
 
-Visual Studio 2022 with these workloads:
+Visual Studio 2022 Preview with these workloads:
 
 * ASP.NET and web development
 * .NET Multi-platform App UI development
+
+[.NET 8 RC1](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 
 [Download Visual Studio](https://visualstudio.microsoft.com/downloads/)
 
