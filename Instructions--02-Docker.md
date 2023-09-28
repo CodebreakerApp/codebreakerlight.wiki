@@ -9,8 +9,6 @@ This requires installation of **Docker Desktop**.
 With the Games Service, create a Dockerfile.
 
 ```dockerfile
-#See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
-
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 USER app
 WORKDIR /app
@@ -38,13 +36,14 @@ ENTRYPOINT ["dotnet", "Codebreaker.GameAPIs.dll"]
 
 Build a docker image for the games service
 
-`docker build . -t codebreaker/gameapis:3.5.1 -t codebreaker/gameapis:latest`
+`docker build . -t codebreaker/gameapis:3.6.1 -t codebreaker/gameapis:basta`
 
 The Bot service doesn't have a Dockerfile, but here we'll use dotnet publish. Update the project file with these changes:
 
 ```xml
 <PropertyGroup>   
-  <ContainerImageTags>3.5.1;latest</ContainerImageTags>
+  <ContainerRepository>codebreaker/bot</ContainerRepository>
+  <ContainerImageTags>3.6.1;basta</ContainerImageTags>
 </PropertyGroup>
 
 <ItemGroup>
@@ -52,17 +51,25 @@ The Bot service doesn't have a Dockerfile, but here we'll use dotnet publish. Up
 </ItemGroup>
 ```
 
-`dotnet publish Codebreaker.Bot.csproj --os linux --arch x64 /t:PublishContainer -c Release -p:ContainerRepository=codebreaker/bot`
+```bash
+dotnet publish Codebreaker.Bot.csproj --os linux --arch x64 /t:PublishContainer -c Release
+```
 
 ## Run the services
 
-Start the games API and the bot service.
+Start the games API:
 
-`docker run`
+`docker run -p 8080:8080 -d codebreaker/gameapis:basta`
 
-Monitor
+Start the bot service, and pass the configuration to the URL of the games API:
 
-`docker container logs`
+`docker run -p 8081:8080 -d -e ApiBase=http://host.docker.internal:8080 codebreaker/bot:basta`
+
+Start games by using the Swagger UI from the Bot, and monitor log output from the services. Use the option `-f` to follow the logs.
+
+`docker container logs <container-name>`
+
+Stop the services using `docker stop <container-name>`
 
 ## Docker Compose
 
@@ -71,24 +78,25 @@ Create a Docker Compose file to start both services.
 ```yaml
 services:
   codebreaker.gameapis:
-    image: codebreaker/gamesapi:latest
+    image: codebreaker/gameapis:basta
     container_name: codebreaker.gameapis
-    hostname: gamesapi
+    hostname: gameapis
     ports:
       - "8080:8080"
   codebreaker.bot:
     image: codebreaker/bot:latest
     container_name: codebreaker.bot
+    hostname: bot
     depends_on:
       - codebreaker.gameapis
-    hostname: gamesbot
     ports:
-      - "8081:8080"
-    env-file:
-      - gamesbot.env
+      - "8081:8080"     
+    environment:
+      APIBase: "http://gameapis:8080"
 ```
 
 Start the services, invoke the swagger link to the bot service, start multiple games, and monitor the console output from the services.
 
 `docker compose up -d`
 
+Open the Swagger page from the bot service, start games and monitor the console output from the services.
