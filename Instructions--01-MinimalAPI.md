@@ -4,13 +4,52 @@
 
 ## A Model
 
-> This step can be skipped by using the [CodeBreaker.Shared](https://www.nuget.org/packages/CodeBreaker.Shared/) NuGet package.
+> This step can be skipped by using the [CNinnovation.Codebreaker.BackendModels](https://www.nuget.org/packages/CNinnovation.Codebreaker.BackendModels/) NuGet package.
 
 Check the code of the *Codebreaker.GameAPIs.Models* project. The classes `Game` and `Move` represent a stored game.
 
-The `Game` class implements the `IGame` interface which is used by game analyers zu analyze a game move.
+```csharp
+public class Game(
+    Guid gameId,
+    string gameType,
+    string playerName,
+    DateTime startTime,
+    int numberCodes,
+    int maxMoves) : IGame
+{
+    public Guid GameId { get; } = gameId;
+    public string GameType { get; } = gameType;
+    public string PlayerName { get; } = playerName;
+    public DateTime StartTime { get; } = startTime;
+    public DateTime? EndTime { get; set; }
+    public TimeSpan? Duration { get; set; }
+    public int LastMoveNumber { get; set; } = 0;
+    public int NumberCodes { get; private set; } = numberCodes;
+    public int MaxMoves { get; private set; } = maxMoves;
+    public bool IsVictory { get; set; } = false;
 
-You don't need to implement this project: the NuGet package **CNinnovation.Codebreaker.BackendModels** is available.
+    public required IDictionary<string, IEnumerable<string>> FieldValues { get; init; }
+
+    public required string[] Codes { get; init; }
+    public ICollection<Move> Moves { get; } = new List<Move>();
+
+    public override string ToString() => $"{GameId}:{GameType} - {StartTime}";
+}
+```
+
+```csharp
+public class Move(Guid moveId, int moveNumber)
+{
+    public Guid MoveId { get; private set; } = moveId;
+    public int MoveNumber { get; } = moveNumber;
+    public required string[] GuessPegs { get; init; }
+    public required string[] KeyPegs { get; init; }
+
+    public override string ToString() => $"{MoveNumber}. {string.Join(':', GuessPegs)}";
+}
+```
+
+The `Game` class implements the `IGame` interface which is used by game analyers zu analyze a game move.
 
 ## The Minimal API
 
@@ -310,7 +349,7 @@ Using the group, specify MapPatch to update the game with a move:
         });
 ```
 
-Define a MapGet to return a single game:
+Define the `MapGet` method to return a single game:
 
 ```csharp
         // Get game by id

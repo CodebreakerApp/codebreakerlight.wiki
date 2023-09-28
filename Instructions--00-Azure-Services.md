@@ -1,11 +1,10 @@
 # Azure Services
 
-The following Azure Service are used in CodeBreaker:
+The following Azure Service are used in the CodeBreaker Light solution:
 
-- CosmosDB
+- Cosmos DB
 - Container Registry
 - Container Apps
-- App Configuration
 - Log Analytics
 - Application Insights
 
@@ -15,7 +14,7 @@ To create this resources, we can use _bicep_-scripts.
 
 # Bicep scripts
 
-In `/infrastructure/bicep` we can find the bicep-scripts for the resources listed above.
+In `/infrastructure/bicep` you can find the bicep-scripts for the resources listed above.
 The bicep-script `_main.bicep` combines the other bicep-scripts and is responsible for deploying all necessary Azure resources.
 
 `_main.bicep` requires the following parameters:
