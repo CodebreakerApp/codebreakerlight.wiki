@@ -63,7 +63,7 @@ Start the games API:
 
 Start the bot service, and pass the configuration to the URL of the games API:
 
-`docker run -p 8081:8080 -d -e ApiBase=http://host.docker.internal:8080 codebreaker/bot:basta`
+`docker run -p 8088:8080 -d -e ApiBase=http://host.docker.internal:8080 codebreaker/bot:basta`
 
 Start games by using the Swagger UI from the Bot, and monitor log output from the services. Use the option `-f` to follow the logs.
 
@@ -90,7 +90,7 @@ services:
     depends_on:
       - codebreaker.gameapis
     ports:
-      - "8081:8080"     
+      - "8088:8080"     
     environment:
       APIBase: "http://gameapis:8080"
 ```
